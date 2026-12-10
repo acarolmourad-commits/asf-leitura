@@ -220,4 +220,7 @@ test('a pausa entre séries não é tratada pelo quiz como autorização para en
   assert.doesNotMatch(app.get('fb').textContent, /boa hora para remar|janela de entrada/);
   app.advance();
   assert.match(app.get('q').textContent, /^8\/10/);
+  const guide = html.match(/<h3>3\. Séries \(sets\)<\/h3>\s*<p>([^]*?)<\/p>/)?.[1];
+  assert.match(guide, /Um intervalo de calmaria não confirma que é seguro entrar\. Respeite a sinalização e a orientação dos guarda-vidas\./);
+  assert.doesNotMatch(guide, /entra na janela calma|janela de entrada/);
 });
