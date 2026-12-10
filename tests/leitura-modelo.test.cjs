@@ -53,7 +53,7 @@ function fixture(fetchOutput, now = clock) {
     setTimeout: fn => scheduled.push(fn),
   };
   runInNewContext(script, context, {filename:'index.html:app'});
-  return { get, requests, advance: () => scheduled.shift()() };
+  return { get, requests, pending: () => scheduled.length, advance: () => scheduled.shift()() };
 }
 
 const tick = async () => { await new Promise(r => setImmediate(r)); };
@@ -174,4 +174,13 @@ test('o HTML mantém controles nativos e o quiz aborda corrente/canal nos contro
     if(q===4)assert.match(app.get('fb').textContent,/sinalize para pedir ajuda/);
     app.advance();
   }
+});
+test('sondagem: duas ativações antes da transição não deveriam pular uma pergunta', () => {
+  const app = fixture(data());
+  const button = app.get('ops').children[0];
+  button.onclick();
+  button.onclick();
+  assert.equal(app.pending(),1);
+  app.advance();
+  assert.match(app.get('q').textContent, /^2\/10/);
 });
