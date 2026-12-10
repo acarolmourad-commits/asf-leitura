@@ -74,9 +74,10 @@ test('a entrada do app usa a linha vigente no fuso do modelo e não a primeira o
   assert.equal(app.requests.length, 1);
   const uri = new URL(app.requests[0]);
   assert.equal(uri.origin + uri.pathname, 'https://marine-api.open-meteo.com/v1/marine');
-  assert.deepEqual([...uri.searchParams.keys()], ['latitude','longitude','hourly','forecast_days','timezone']);
+  assert.deepEqual([...uri.searchParams.keys()], ['latitude','longitude','hourly','forecast_days','timezone','cell_selection']);
   assert.equal(uri.searchParams.get('timezone'), 'America/Sao_Paulo');
   assert.equal(uri.searchParams.get('forecast_days'), '1');
+  assert.equal(uri.searchParams.get('cell_selection'), 'sea');
   assert.equal(uri.searchParams.get('hourly'), fields.join(','));
 });
 
@@ -183,4 +184,40 @@ test('sondagem: duas ativações antes da transição não deveriam pular uma pe
   assert.equal(app.pending(),1);
   app.advance();
   assert.match(app.get('q').textContent, /^2\/10/);
+});
+
+test('cada referência costeira usa as coordenadas documentadas e pede célula marítima', async () => {
+  const app = fixture(data());
+  const spot = app.get('spot');
+  const expected = [["Maresias","-23.7916","-45.57391"],["Juquehy","-23.76888","-45.72843"],["Itaguaré (Bertioga)","-23.7854","-45.97716"],["Riviera de São Lourenço","-23.79834","-46.00314"],["Barra do Una","-23.76227","-45.76468"]];
+  for (let i = 1; i < expected.length; i++) {
+    spot.value=String(i);
+    spot.onchange();
+  }
+  await tick();
+  assert.equal(app.requests.length, expected.length);
+  assert.deepEqual(spot.children.map(x => x.textContent), expected.map(x => x[0]));
+  for (const [i, entry] of expected.entries()) {
+    const uri = new URL(app.requests[i]);
+    assert.deepEqual([uri.searchParams.get('latitude'),uri.searchParams.get('longitude')],entry.slice(1));
+    assert.equal(uri.searchParams.get('cell_selection'),'sea');
+  }
+  assert.match(html, /referência costeira\. O modelo seleciona uma célula de previsão que pode ficar afastada/);
+});
+
+test('a pausa entre séries não é tratada pelo quiz como autorização para entrar', () => {
+  const app = fixture(data());
+  for (let i = 0; i < 6; i++) {
+    app.get('ops').children[0].onclick();
+    app.advance();
+  }
+  assert.match(app.get('q').textContent, /^7\/10.*O que essa pausa permite concluir/);
+  const options = app.get('ops').children;
+  assert.match(options[1].textContent, /sem confirmar segurança para entrar/);
+  options[1].onclick();
+  assert.ok(options[1].classList.contains('certa'));
+  assert.match(app.get('fb').textContent, /não confirma que é seguro entrar.*sinalização.*guarda-vidas/);
+  assert.doesNotMatch(app.get('fb').textContent, /boa hora para remar|janela de entrada/);
+  app.advance();
+  assert.match(app.get('q').textContent, /^8\/10/);
 });

@@ -17,7 +17,7 @@
 
 <div class="card">
 <h2>🌊 Previsão regional de ondas</h2>
-<p class="muted" id="modelo-nota">Estimativa do modelo Open-Meteo Marine para um ponto próximo, não uma medição na praia. Os dados não indicam se é seguro entrar. Respeite a sinalização e a orientação dos guarda-vidas.</p>
+<p class="muted" id="modelo-nota">Estimativa regional do Open-Meteo Marine, não uma medição na praia. O ponto escolhido é uma referência costeira. O modelo seleciona uma célula de previsão que pode ficar afastada dessa referência. Os dados não indicam se é seguro entrar. Respeite a sinalização e a orientação dos guarda-vidas.</p>
 <label for="spot">Ponto de referência</label>
 <select id="spot" aria-describedby="modelo-nota"></select>
 <div id="live" aria-live="polite"><p class="muted" style="margin-top:8px">Consultando previsão regional…</p></div>
@@ -40,7 +40,11 @@
 
 <div class="card"><h2 id="q" tabindex="-1"></h2><div id="ops"></div><div class="muted" id="fb" style="margin-top:6px"></div></div><p class="muted" id="fim"></p>
 <p class="muted">Depois treine na prática com o guia de <a href="https://acarolmourad-commits.github.io/asf-seguranca/" style="color:var(--p)">Segurança</a>, o <a href="https://acarolmourad-commits.github.io/asf-mapa/" style="color:var(--p)">Atlas</a> e a <a href="https://acarolmourad-commits.github.io/asf-swell/" style="color:var(--p)">Matemática do Surf</a>.</p></main><footer>🌊 ASF · <a href="https://acarolmourad-commits.github.io/" style="color:var(--p)">Hub de apps</a></footer><script>
-const SPOTS=[{n:"Maresias",lat:-23.65,lon:-45.55,face:160},{n:"Juquehy",lat:-23.52,lon:-45.43,face:150},{n:"Itaguaré (Bertioga)",lat:-23.18,lon:-45.96,face:135},{n:"Riviera de São Lourenço",lat:-23.80,lon:-45.94,face:165},{n:"Barra do Una",lat:-23.47,lon:-45.07,face:150}];
+// Referências costeiras em graus decimais, não células do modelo nem pontos de entrada.
+// CETESB, Apêndice C: Praça do Surf (Maresias), Rua Luzíadas (Juquehy),
+// 100 m do Morro de São Lourenço (Riviera) e Rua Brasília (Barra do Una).
+// Decreto SP 65.544/2021, Anexo V: ponto final da faixa de praia de Itaguaré.
+const SPOTS=[{n:"Maresias",lat:-23.79160,lon:-45.57391,face:160},{n:"Juquehy",lat:-23.76888,lon:-45.72843,face:150},{n:"Itaguaré (Bertioga)",lat:-23.78540,lon:-45.97716,face:135},{n:"Riviera de São Lourenço",lat:-23.79834,lon:-46.00314,face:165},{n:"Barra do Una",lat:-23.76227,lon:-45.76468,face:150}];
 const DIRS=["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSO","SO","OSO","O","ONO","NO","NNO"];
 const comp=d=>DIRS[Math.round(d/22.5)%16];
 const sel=document.getElementById('spot');
@@ -80,7 +84,7 @@ async function live(){
   const s=SPOTS[sel.value];const box=document.getElementById('live');
   box.innerHTML='<p class="muted" style="margin-top:8px">Consultando previsão regional…</p>';
   try{
-const u=`https://marine-api.open-meteo.com/v1/marine?latitude=${s.lat}&longitude=${s.lon}&hourly=wave_height,wave_period,wave_direction,swell_wave_height,swell_wave_period,swell_wave_direction&forecast_days=1&timezone=America%2FSao_Paulo`;
+const u=`https://marine-api.open-meteo.com/v1/marine?latitude=${s.lat}&longitude=${s.lon}&hourly=wave_height,wave_period,wave_direction,swell_wave_height,swell_wave_period,swell_wave_direction&forecast_days=1&timezone=America%2FSao_Paulo&cell_selection=sea`;
     const response=await fetch(u);
     if(!response.ok)throw new Error('Forecast unavailable');
     const data=await response.json();
@@ -117,7 +121,7 @@ const perg=[
 ['Uma corrente de retorno está levando você para longe da praia. O que deve ser evitado?',['Sinalizar para pedir ajuda','Tentar nadar contra a corrente','Poupar energia'],1,'Não tente vencer a corrente. Poupe o fôlego, procure flutuar se precisar e sinalize para pedir ajuda.'],
 ['O “pico” é:',['Onde a onda começa a quebrar primeiro','A parte mais rasa da praia','A espuma da arrebentação'],0,'É onde a onda levanta primeiro — e onde a prioridade vale.'],
 ['Vento terral (offshore, soprando da terra para o mar) deixa o mar:',['Bagunçado e picado','Limpo, com ondas em pé e definidas','Sem nenhuma onda'],1,'Offshore segura a parede da onda — condição clássica de mar bonito.'],
-['Depois de uma série grande, o mar fica calmo por alguns minutos. O que fazer?',['Sair correndo, o mar acabou','É a janela entre séries — boa hora para remar para fora com calma','Significa que vem tsunami'],1,'As ondas vêm em sets; o intervalo entre eles é sua janela de entrada.'],
+['Depois de uma série de ondas, o mar parece mais calmo. O que essa pausa permite concluir?',['Que é seguro entrar agora','Que há uma pausa entre séries, sem confirmar segurança para entrar','Que não há corrente de retorno'],1,'Uma pausa entre séries não confirma que é seguro entrar nem descarta correntes. Respeite a sinalização e siga a orientação dos guarda-vidas.'],
 ['O swell tem período de 13s. Isso significa:',['Ondas fracas e desorganizadas','Swell de qualidade, com força e boa formação','Maré alta'],1,'Período ≥ 10s indica energia viajando de longe: ondas mais limpas e potentes.'],
 ['Você está no inside e vê uma série grande se aproximando. A melhor decisão:',['Remar rápido em direção à areia','Remar em direção às ondas e passar por baixo (duck dive) antes que quebrem','Ficar parada esperando'],1,'Ir ao encontro da onda e mergulhar embaixo evita ser arrastada de volta.'],
 ['Na dúvida sobre as condições de uma praia nova, o melhor é:',['Entrar assim mesmo, rápido','Observar o mar, perguntar a locais e conferir a previsão antes','Seguir a maior multidão'],1,'Leitura de mar começa fora d’água: observe, pergunte, cheque a previsão.']
