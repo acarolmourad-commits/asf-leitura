@@ -1,0 +1,31 @@
+name: ASF Leitura PR 3 - exact preview
+on:
+  push:
+    branches:
+      - 'qa/leitura-pr3-preview-canonico-20261210'
+permissions:
+  contents: read
+jobs:
+  chromium-offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Verify draft ancestry and unchanged app
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD^)" = '6912e592e73a5a4010efc03a50c77764dd8cafaf'
+          test "$(git hash-object index.html)" = '42d3997e18a25690bf709b52214f539319c61f5b'
+          test "$(git diff --name-only HEAD^ HEAD)" = "$(printf '%s\n' .github/workflows/leitura-pr3-chromium.yml tests/leitura-isolated-chromium.test.cjs)"
+      - name: Install pinned Chromium test runner
+        run: |
+          npm install --prefix "$RUNNER_TEMP/leitura-pr3-browser" --ignore-scripts playwright@1.63.0 --no-audit --no-fund
+          "$RUNNER_TEMP/leitura-pr3-browser/node_modules/.bin/playwright" install --with-deps chromium --only-shell
+      - name: Verify draft with captured public assets and marine response
+        run: NODE_PATH="$RUNNER_TEMP/leitura-pr3-browser/node_modules" node --test tests/leitura-isolated-chromium.test.cjs
