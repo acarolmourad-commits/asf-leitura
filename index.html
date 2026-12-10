@@ -127,7 +127,8 @@ function render(){
 if(i>=perg.length){document.getElementById('q').textContent='🏆 Fim! Você acertou '+acertos+' de '+perg.length+'.';document.getElementById('ops').innerHTML='';document.getElementById('fb').textContent='';document.getElementById('fim').textContent=acertos>=8?'Excelente leitura de mar! 🌊':acertos>=5?'Bom caminho! Revise os sinais acima e tente de novo 💪':'Revise o guia acima e o de Segurança, e tente de novo 💪';return;}
 const p=perg[i];document.getElementById('q').textContent=(i+1)+'/'+perg.length+' · '+p[0];
 const ops=document.getElementById('ops');ops.innerHTML='';
-p[1].forEach((o,j)=>{const b=document.createElement('button');b.className='op';b.textContent=o;b.onclick=()=>{if(j===p[2]){b.classList.add('certa');acertos++;}else b.classList.add('errada');document.getElementById('fb').textContent=p[3];setTimeout(()=>{i++;render();},1400);};ops.appendChild(b);});
+let answered=false;
+p[1].forEach((o,j)=>{const b=document.createElement('button');b.className='op';b.textContent=o;b.onclick=()=>{if(answered)return;answered=true;if(j===p[2]){b.classList.add('certa');acertos++;}else b.classList.add('errada');document.getElementById('fb').textContent=p[3];setTimeout(()=>{i++;render();},1400);};ops.appendChild(b);});
 }
 render();</script><footer style="text-align:center;padding:18px 12px;font-size:12px;color:#567;background:transparent">ASF — Associação de Surf Feminino · <a href="https://acarolmourad-commits.github.io/asf-app/privacidade.html" style="color:#00A8CC">Privacidade</a> · <a href="https://acarolmourad-commits.github.io/asf-app/cookies.html" style="color:#00A8CC">Cookies</a> · <a href="https://acarolmourad-commits.github.io/asf-app/termos-de-uso.html" style="color:#00A8CC">Termos</a></footer>
 <script src="https://acarolmourad-commits.github.io/asf-app/asf-network.js" defer></script>
