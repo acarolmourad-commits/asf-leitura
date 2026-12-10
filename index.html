@@ -39,7 +39,7 @@
 </div>
 
 <div class="card"><h2 id="q" tabindex="-1"></h2><div id="ops"></div><div class="muted" id="fb" style="margin-top:6px"></div></div><p class="muted" id="fim"></p>
-<p class="muted">Depois treine na prática com o guia de <a href="https://acarolmourad-commits.github.io/asf-seguranca/" style="color:var(--p)">Segurança</a>, o <a href="https://acarolmourad-commits.github.io/asf-mapa/" style="color:var(--p)">Atlas</a> e a <a href="https://acarolmourad-commits.github.io/asf-swell/" style="color:var(--p)">Matemática do Surf</a>.</p></main><footer>🌊 ASF · <a href="https://acarolmourad-commits.github.io/" style="color:var(--p)">Hub de apps</a></footer><script>
+<p class="muted">Depois treine na prática com o guia de <a href="https://seguranca.asf.surf/" style="color:var(--p)">Segurança</a>, o <a href="https://mapa.asf.surf/" style="color:var(--p)">Atlas</a> e a <a href="https://swell.asf.surf/" style="color:var(--p)">Matemática do Surf</a>.</p></main><footer>🌊 ASF · <a href="https://asf.surf/guia-apps.html" style="color:var(--p)">Hub de apps</a></footer><script>
 // Referências costeiras em graus decimais, não células do modelo nem pontos de entrada.
 // CETESB, Apêndice C: Praça do Surf (Maresias), Rua Luzíadas (Juquehy),
 // 100 m do Morro de São Lourenço (Riviera) e Rua Brasília (Barra do Una).
@@ -108,7 +108,7 @@ const u=`https://marine-api.open-meteo.com/v1/marine?latitude=${s.lat}&longitude
       stat(heightLabel(sh),'Altura do swell principal')+
       stat(periodLabel(sp),'Período do swell principal')+
       stat(diff===null?unavailable:Math.round(diff)+'°','Diferença entre swell e orientação da praia')+
-      '</div><p class="muted" style="margin-top:8px">A diferença angular serve para estudar a direção; ela não mede risco no mar. Explore também <a href="https://acarolmourad-commits.github.io/asf-swell/" style="color:var(--p)">Matemática do Surf</a>.</p>';
+      '</div><p class="muted" style="margin-top:8px">A diferença angular serve para estudar a direção; ela não mede risco no mar. Explore também <a href="https://swell.asf.surf/" style="color:var(--p)">Matemática do Surf</a>.</p>';
   }catch(e){
     if(requestId===latestForecastRequest)box.innerHTML='<p class="muted" style="margin-top:8px">Dado indisponível: não foi possível consultar a previsão.</p>';
   }
@@ -142,6 +142,6 @@ let answered=false;
 p[1].forEach((o,j)=>{const b=document.createElement('button');b.className='op';b.textContent=o;b.onclick=()=>{if(answered)return;answered=true;if(j===p[2]){b.classList.add('certa');acertos++;}else b.classList.add('errada');document.getElementById('fb').textContent=p[3];setTimeout(()=>{i++;render();},1400);};ops.appendChild(b);});
 if(restoreFocus)question.focus();
 }
-render();</script><footer style="text-align:center;padding:18px 12px;font-size:12px;color:#567;background:transparent">ASF — Associação de Surf Feminino · <a href="https://acarolmourad-commits.github.io/asf-app/privacidade.html" style="color:#00A8CC">Privacidade</a> · <a href="https://acarolmourad-commits.github.io/asf-app/cookies.html" style="color:#00A8CC">Cookies</a> · <a href="https://acarolmourad-commits.github.io/asf-app/termos-de-uso.html" style="color:#00A8CC">Termos</a></footer>
+render();</script><footer style="text-align:center;padding:18px 12px;font-size:12px;color:#567;background:transparent">ASF — Associação de Surf Feminino · <a href="https://asf.surf/privacidade.html" style="color:#00A8CC">Privacidade</a> · <a href="https://asf.surf/cookies.html" style="color:#00A8CC">Cookies</a> · <a href="https://asf.surf/termos-de-uso.html" style="color:#00A8CC">Termos</a></footer>
 <script src="https://acarolmourad-commits.github.io/asf-app/asf-network.js" defer></script>
 </body></html>
