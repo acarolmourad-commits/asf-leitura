@@ -38,7 +38,7 @@
 <p><b>Terral (offshore, da terra para o mar)</b> deixa a onda limpa e em pé — o paraíso. <b>Maral (onshore, do mar para a terra)</b> desmancha a onda e embaralha o mar. No litoral de SP, a brisa da tarde costuma ser maral: <b>as melhores janelas são de manhã cedo</b>.</p>
 </div>
 
-<div class="card"><h2 id="q"></h2><div id="ops"></div><div class="muted" id="fb" style="margin-top:6px"></div></div><p class="muted" id="fim"></p>
+<div class="card"><h2 id="q" tabindex="-1"></h2><div id="ops"></div><div class="muted" id="fb" style="margin-top:6px"></div></div><p class="muted" id="fim"></p>
 <p class="muted">Depois treine na prática com o guia de <a href="https://acarolmourad-commits.github.io/asf-seguranca/" style="color:var(--p)">Segurança</a>, o <a href="https://acarolmourad-commits.github.io/asf-mapa/" style="color:var(--p)">Atlas</a> e a <a href="https://acarolmourad-commits.github.io/asf-swell/" style="color:var(--p)">Matemática do Surf</a>.</p></main><footer>🌊 ASF · <a href="https://acarolmourad-commits.github.io/" style="color:var(--p)">Hub de apps</a></footer><script>
 const SPOTS=[{n:"Maresias",lat:-23.65,lon:-45.55,face:160},{n:"Juquehy",lat:-23.52,lon:-45.43,face:150},{n:"Itaguaré (Bertioga)",lat:-23.18,lon:-45.96,face:135},{n:"Riviera de São Lourenço",lat:-23.80,lon:-45.94,face:165},{n:"Barra do Una",lat:-23.47,lon:-45.07,face:150}];
 const DIRS=["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSO","SO","OSO","O","ONO","NO","NNO"];
@@ -124,11 +124,19 @@ const perg=[
 ];
 let i=0,acertos=0;
 function render(){
-if(i>=perg.length){document.getElementById('q').textContent='🏆 Fim! Você acertou '+acertos+' de '+perg.length+'.';document.getElementById('ops').innerHTML='';document.getElementById('fb').textContent='';document.getElementById('fim').textContent=acertos>=8?'Excelente leitura de mar! 🌊':acertos>=5?'Bom caminho! Revise os sinais acima e tente de novo 💪':'Revise o guia acima e o de Segurança, e tente de novo 💪';return;}
-const p=perg[i];document.getElementById('q').textContent=(i+1)+'/'+perg.length+' · '+p[0];
-const ops=document.getElementById('ops');ops.innerHTML='';
+const question=document.getElementById('q'),ops=document.getElementById('ops');
+const clearOptions=()=>{
+  const active=document.activeElement;
+  const restoreFocus=Boolean(active && ops.contains(active));
+  ops.innerHTML='';
+  return restoreFocus;
+};
+if(i>=perg.length){question.textContent='🏆 Fim! Você acertou '+acertos+' de '+perg.length+'.';const restoreFocus=clearOptions();document.getElementById('fb').textContent='';document.getElementById('fim').textContent=acertos>=8?'Excelente leitura de mar! 🌊':acertos>=5?'Bom caminho! Revise os sinais acima e tente de novo 💪':'Revise o guia acima e o de Segurança, e tente de novo 💪';if(restoreFocus)question.focus();return;}
+const p=perg[i];question.textContent=(i+1)+'/'+perg.length+' · '+p[0];
+const restoreFocus=clearOptions();
 let answered=false;
 p[1].forEach((o,j)=>{const b=document.createElement('button');b.className='op';b.textContent=o;b.onclick=()=>{if(answered)return;answered=true;if(j===p[2]){b.classList.add('certa');acertos++;}else b.classList.add('errada');document.getElementById('fb').textContent=p[3];setTimeout(()=>{i++;render();},1400);};ops.appendChild(b);});
+if(restoreFocus)question.focus();
 }
 render();</script><footer style="text-align:center;padding:18px 12px;font-size:12px;color:#567;background:transparent">ASF — Associação de Surf Feminino · <a href="https://acarolmourad-commits.github.io/asf-app/privacidade.html" style="color:#00A8CC">Privacidade</a> · <a href="https://acarolmourad-commits.github.io/asf-app/cookies.html" style="color:#00A8CC">Cookies</a> · <a href="https://acarolmourad-commits.github.io/asf-app/termos-de-uso.html" style="color:#00A8CC">Termos</a></footer>
 <script src="https://acarolmourad-commits.github.io/asf-app/asf-network.js" defer></script>
